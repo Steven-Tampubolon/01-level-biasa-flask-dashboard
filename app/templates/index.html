@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockroom</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header><div><p class="eyebrow">OPERATIONS</p><h1>Stockroom</h1></div><span class="badge">Live inventory</span></header>
+    <section class="summary"><span>Tracked items</span><strong>{{ items|length }}</strong></section>
+    <section class="panel">
+      <h2>Inventory</h2>
+      <div class="add-row"><input id="item-name" placeholder="New item name"><input id="item-quantity" type="number" min="0" value="1"><button id="add-button">Add item</button></div>
+      <p id="message" role="status"></p>
+      <table><thead><tr><th>Item</th><th>Quantity</th></tr></thead><tbody id="items">
+      {% for item in items %}<tr><td>{{ item.name }}</td><td>{{ item.quantity }}</td></tr>{% endfor %}
+      </tbody></table>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
